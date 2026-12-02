@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Mohamed Abdelsalam — Data Analyst | Junior Data Scientist</title>
+<meta name="description" content="Portfolio of Ahmed Mohamed Abdelsalam, Data Analyst and Junior Data Scientist. IBM Certified Data Scientist (DEPI Scholarship) working with Python, SQL and Machine Learning.">
+<style>
+  :root{
+    --navy:#0b2239;
+    --navy-2:#102e4d;
+    --teal:#0e9594;
+    --teal-dark:#0b7a79;
+    --bg:#f7f9fa;
+    --card:#ffffff;
+    --ink:#1c2b36;
+    --muted:#5a6b76;
+    --line:#dde6ea;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  a{color:var(--teal-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#134a5e 100%);
+    color:#fff;
+    padding:72px 0 56px;
+  }
+  .hero .kicker{
+    display:inline-block;
+    font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#9fd8d7;border:1px solid rgba(159,216,215,.45);
+    padding:4px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  .hero h1{font-size:2.6rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+  .hero h2{font-size:1.25rem;font-weight:500;color:#bfe3e2;margin-top:8px}
+  .hero p.lede{max-width:640px;margin-top:18px;font-size:1.05rem;color:#dcebee}
+  .hero .actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:8px;font-weight:600;font-size:.95rem;
+    transition:background .15s ease,transform .15s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+  /* Stats */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+    margin:-30px auto 0;position:relative;z-index:2;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 16px;text-align:center;
+    box-shadow:0 6px 18px rgba(11,34,57,.07);
+  }
+  .stat .big{font-size:1.3rem;font-weight:800;color:var(--navy)}
+  .stat .small{font-size:.82rem;color:var(--muted);margin-top:2px}
+
+  section{padding:52px 0 8px}
+  .section-title{
+    font-size:1.55rem;font-weight:800;color:var(--navy);
+    margin-bottom:6px;display:flex;align-items:center;gap:10px;
+  }
+  .section-title::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+  .section-sub{color:var(--muted);margin-bottom:22px;max-width:720px}
+
+  .about-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:26px 28px;
+  }
+  .about-card p + p{margin-top:12px}
+  .about-card strong{color:var(--navy)}
+
+  /* Skills */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    background:#e8f4f4;border:1px solid #cbe6e5;color:var(--navy);
+    font-weight:600;font-size:.9rem;padding:7px 14px;border-radius:999px;
+  }
+
+  /* Projects */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:24px;display:flex;flex-direction:column;
+    box-shadow:0 4px 14px rgba(11,34,57,.05);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,34,57,.1)}
+  .card h3{font-size:1.12rem;color:var(--navy);margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.95rem;flex:1}
+  .card .result{
+    margin-top:14px;background:#f0f7f7;border-left:3px solid var(--teal);
+    padding:10px 12px;border-radius:0 8px 8px 0;font-size:.9rem;color:var(--ink);
+  }
+  .card .link{margin-top:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .card .link svg{width:16px;height:16px}
+
+  /* Certifications */
+  .cert{
+    background:var(--navy);color:#fff;border-radius:12px;padding:26px 28px;
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .cert svg{width:40px;height:40px;flex:none;color:#9fd8d7}
+  .cert h3{font-size:1.15rem;margin-bottom:4px}
+  .cert p{color:#cfe0e8;font-size:.95rem}
+
+  /* Footer */
+  footer{
+    margin-top:56px;background:var(--navy);color:#dbe7ee;padding:40px 0 34px;
+  }
+  footer .wrap{display:flex;flex-direction:column;gap:8px}
+  footer .cta{font-size:1.15rem;font-weight:700;color:#fff}
+  footer a{color:#9fd8d7;font-weight:600}
+  footer .fine{font-size:.85rem;color:#8fa9b8;margin-top:10px}
+
+  @media (max-width:760px){
+    .hero{padding:52px 0 48px}
+    .hero h1{font-size:2rem}
+    .stats{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr}
+    .cert{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Portfolio</span>
+    <h1>Ahmed Mohamed Abdelsalam</h1>
+    <h2>Data Analyst | Junior Data Scientist</h2>
+    <p class="lede">IBM Certified Data Scientist (DEPI Scholarship) turning raw data into decisions with Python, SQL and Machine Learning.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/Ahmedmsaber">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 1.28 1.06.78 2.14 0 1.55-.01 1.08-.01 1.95 0 .19.13.42.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-ghost" href="mailto:asdsaber2002yahoo@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Email Me
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="big">IBM</div><div class="small">Data Scientist Certificate</div></div>
+    <div class="stat"><div class="big">5</div><div class="small">Data Projects</div></div>
+    <div class="stat"><div class="big">BSc</div><div class="small">Computer Science</div></div>
+    <div class="stat"><div class="big">0.836</div><div class="small">Best Model ROC-AUC</div></div>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">About</h2>
+    <div class="about-card">
+      <p>I am a Computer Science graduate of the <strong>Faculty of Computers and Informatics, Zagazig University</strong>, and an <strong>IBM Certified Data Scientist</strong> through Egypt's <strong>DEPI scholarship</strong> (Digital Egypt Pioneers Initiative, Ministry of Communications and Information Technology).</p>
+      <p>My work covers the full data workflow — data cleaning, exploratory data analysis, feature engineering, and supervised machine learning — with a focus on results a business can act on, not just models that score well.</p>
+      <p>Based in <strong>Sharqia, Egypt</strong>, open to relocation, and available to start immediately. Currently learning <strong>Computer Vision</strong> (OpenCV, PyTorch, YOLO).</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="chips">
+      <span class="chip">Python</span>
+      <span class="chip">Pandas</span>
+      <span class="chip">NumPy</span>
+      <span class="chip">scikit-learn</span>
+      <span class="chip">Matplotlib</span>
+      <span class="chip">Seaborn</span>
+      <span class="chip">Jupyter</span>
+      <span class="chip">SQL</span>
+      <span class="chip">Excel</span>
+      <span class="chip">Git &amp; GitHub</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">End-to-end projects on real datasets — every figure below comes from the actual analysis runs in each repository.</p>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Customer Churn Prediction</h3>
+        <p>End-to-end machine learning pipeline predicting telecom customer churn: EDA, feature engineering, and a head-to-head comparison of Logistic Regression, Random Forest and XGBoost on 7,043 real IBM Telco customers.</p>
+        <div class="result">Best model ROC-AUC <strong>0.836</strong>, accuracy <strong>80.5%</strong>. Month-to-month contracts churn at 42.7% vs only 2.8% for two-year contracts.</div>
+        <a class="link" href="https://github.com/Ahmedmsaber/customer-churn-prediction">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>Retail Sales Analysis</h3>
+        <p>Exploratory analysis of four years of retail orders (Superstore dataset): cleaning, category and region performance, product winners and losers, and how discounting affects profit.</p>
+        <div class="result">9,994 orders and <strong>$2,297,201</strong> in sales analysed. Order lines discounted 30% or more lost <strong>$135,376</strong> in total; Technology is the top category.</div>
+        <a class="link" href="https://github.com/Ahmedmsaber/retail-sales-analysis">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>Ad Click Prediction</h3>
+        <p>Machine learning classification app that predicts whether a user will click on an advertisement, based on user features such as demographics and browsing behaviour.</p>
+        <a class="link" href="https://github.com/Ahmedmsaber/ad-click-prediction-app">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>Plant Disease Detection</h3>
+        <p>Machine learning image classification project that detects diseases in plant leaves from photographs, aimed at early diagnosis for farmers.</p>
+        <a class="link" href="https://github.com/Ahmedmsaber/plant-diseases">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </article>
+
+      <article class="card">
+        <h3>imloader</h3>
+        <p>A small Python tool that collects and downloads images from web pages — built for quickly assembling image datasets. Released under the MIT license.</p>
+        <a class="link" href="https://github.com/Ahmedmsaber/imloader">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+      <div>
+        <h3>IBM Data Scientist Certificate</h3>
+        <p>Earned through the DEPI Scholarship (Digital Egypt Pioneers Initiative), Ministry of Communications and Information Technology, Egypt.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cta">Available for data analyst roles — Egypt or remote.</div>
+    <div>Email: <a href="mailto:asdsaber2002yahoo@gmail.com">asdsaber2002yahoo@gmail.com</a></div>
+    <div>GitHub: <a href="https://github.com/Ahmedmsaber">github.com/Ahmedmsaber</a></div>
+    <div class="fine">© 2026 Ahmed Mohamed Abdelsalam — Data Analyst | Junior Data Scientist</div>
+  </div>
+</footer>
+
+</body>
+</html>
